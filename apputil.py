@@ -6,8 +6,31 @@ import matplotlib.pyplot as plt
 
 
 def update_board(current_board):
-    # your code here ...
-    updated_board = current_board
+    # Get the size of the board
+    rows, cols = current_board.shape
+
+    # Add dead cells around the edges
+    padded = np.pad(current_board, 1, mode="constant")
+
+    # Create a new board
+    updated_board = np.zeros_like(current_board)
+
+    for row in range(rows):
+        for col in range(cols):
+            # Count the eight neighboring cells
+            neighbors = (
+                np.sum(padded[row:row + 3, col:col + 3])
+                - current_board[row, col]
+            )
+
+            # Living cells survive with 2 or 3 neighbors
+            if current_board[row, col] == 1:
+                if neighbors == 2 or neighbors == 3:
+                    updated_board[row, col] = 1
+
+            # Dead cells become alive with exactly 3 neighbors
+            elif neighbors == 3:
+                updated_board[row, col] = 1
 
     return updated_board
 
